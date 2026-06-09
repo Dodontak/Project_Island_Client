@@ -25,6 +25,10 @@
 		{
 			"Name": "ExportNavMesh",
 			"Enabled": false
+		},
+		{
+			"Name": "NavMeshExporter",
+			"Enabled": false
 		}
 	]
 }

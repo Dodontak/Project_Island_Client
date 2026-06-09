@@ -1,0 +1,10 @@
+﻿newmtl MI_ProcGrid
+	map_Kd MI_ProcGrid_D.bmp
+	map_Ks MI_ProcGrid_S.bmp
+	bump MI_ProcGrid_N.bmp
+
+newmtl BasicShapeMaterial
+	map_Kd BasicShapeMaterial_D.bmp
+	map_Ks BasicShapeMaterial_S.bmp
+	bump BasicShapeMaterial_N.bmp
+
