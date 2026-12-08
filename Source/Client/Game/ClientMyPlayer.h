@@ -32,9 +32,6 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputMappingContext* DefaultMappingContext;
 	
-	UPROPERTY(EditAnywhere, Category="Input")
-	UInputMappingContext* MouseLookMappingContext;
-	
 protected:
 
 	/** Jump Input Action */
@@ -49,6 +46,9 @@ protected:
 	UPROPERTY(EditAnywhere, Category="Input")
 	UInputAction* MouseLookAction;
 
+	/** Mouse Melee Attack Input Action */
+	UPROPERTY(EditAnywhere, Category="Input")
+	UInputAction* AttackAction;
 public:
 
 	/** Constructor */
@@ -63,10 +63,7 @@ protected:
 
 	/** Called for movement input */
 	void Move(const FInputActionValue& Value);
-
-	/** Called for looking input */
-	void Look(const FInputActionValue& Value);
-
+	void HandleAttackInput(const FInputActionValue& Value);
 public:
 
 	/** Handles move inputs from either controls or UI interfaces */

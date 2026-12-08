@@ -73,7 +73,11 @@ Plugins/**/Intermediate/*
 # Cache files for the editor to use
 DerivedDataCache/*
 
+Content/
 Content/ParagonPhase/
 Content/Skeleton_Guard/
 Content/Stone_Golem/
 Content/Werewolf/
+Content/WindmillValley/
+Content/Stylized_LowPoly_Characters/
+Content/Fantastic_Dungeon_Pack/

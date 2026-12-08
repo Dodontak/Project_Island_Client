@@ -78,7 +78,7 @@ void UClientGameInstance::Shutdown()
 
 void UClientGameInstance::ConnectToGameServer()
 {
-	AuthServerSession = MakeShared<AuthSession>("192.168.0.39", 4242, Ctx);
+	AuthServerSession = MakeShared<AuthSession>("192.168.0.27", 4242, Ctx);
 	AuthServerSession->ConnectToGameServer();
 }
 
@@ -282,7 +282,7 @@ void UClientGameInstance::HandleSpawn(const Protocol::ObjectInfo& ObjectInfo)
 	auto* World = GetWorld();
 	if (World == nullptr)
 		return;
-	FVector SpawnLocation(ObjectInfo.pos().x(), ObjectInfo.pos().y(), 200);
+	FVector SpawnLocation(ObjectInfo.pos().x(), ObjectInfo.pos().y(), ObjectInfo.pos().z());
 	ACharacter* SpawnedPawn;
 	switch ((ObjectInfo.template_id() & 0x0000FF00) >> 8)
 	{	

@@ -53,7 +53,7 @@ void AClientMyPlayer::PossessedBy(AController* NewController)
 			UEnhancedInputLocalPlayerSubsystem>(PlayerController->GetLocalPlayer()))
 		{
 			Subsystem->AddMappingContext(DefaultMappingContext, 0);
-			Subsystem->AddMappingContext(MouseLookMappingContext, 0);
+			PlayerController->bShowMouseCursor = true;
 		}
 	}
 }
@@ -64,7 +64,8 @@ AClientMyPlayer::AClientMyPlayer()
 	CameraBoom = CreateDefaultSubobject<USpringArmComponent>(TEXT("CameraBoom"));
 	CameraBoom->SetupAttachment(RootComponent);
 	CameraBoom->TargetArmLength = 400.0f;
-	CameraBoom->bUsePawnControlRotation = true;
+	CameraBoom->bUsePawnControlRotation = false;
+	
 
 	// Create a follow camera
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
@@ -87,8 +88,8 @@ void AClientMyPlayer::SetupPlayerInputComponent(UInputComponent* PlayerInputComp
 		// Moving
 		EnhancedInputComponent->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AClientMyPlayer::Move);
 		
-		// Looking
-		EnhancedInputComponent->BindAction(MouseLookAction, ETriggerEvent::Triggered, this, &AClientMyPlayer::Look);
+		// Attack
+		EnhancedInputComponent->BindAction(AttackAction, ETriggerEvent::Started, this, &AClientMyPlayer::HandleAttackInput);
 	}
 	else
 	{
@@ -106,15 +107,6 @@ void AClientMyPlayer::Move(const FInputActionValue& Value)
 
 	// route the input
 	DoMove(MovementVector.X, MovementVector.Y);
-}
-
-void AClientMyPlayer::Look(const FInputActionValue& Value)
-{
-	// input is a Vector2D
-	FVector2D LookAxisVector = Value.Get<FVector2D>();
-
-	// route the input
-	DoLook(LookAxisVector.X, LookAxisVector.Y);
 }
 
 void AClientMyPlayer::DoMove(float Right, float Forward)
@@ -157,4 +149,8 @@ void AClientMyPlayer::DoJumpEnd()
 {
 	// signal the character to stop jumping
 	StopJumping();
+}
+
+void AClientMyPlayer::HandleAttackInput(const FInputActionValue& Value)
+{
 }

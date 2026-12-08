@@ -9,7 +9,6 @@
 #include "ClientMyPlayer.h"
 #include "Struct.pb.h"
 
-
 AClientPlayer::AClientPlayer()
 {
 	// Set size for collision capsule
@@ -38,6 +37,25 @@ AClientPlayer::AClientPlayer()
 
 	ObjectInfo = new Protocol::ObjectInfo();
 	DestInfo = new Protocol::Position();
+	
+	// Skeletal Meshs
+	HeadMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Head"));
+	HeadMesh->SetupAttachment(GetMesh());
+	HairMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Hair"));
+	HairMesh->SetupAttachment(GetMesh());
+	TorsoMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Torso"));
+	TorsoMesh->SetupAttachment(GetMesh());
+	LegsMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Legs"));
+	LegsMesh->SetupAttachment(GetMesh());
+
+	HeadgearMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Headgear"));
+	HeadgearMesh->SetupAttachment(GetMesh());
+	FaceAccMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("FaceAcc"));
+	FaceAccMesh->SetupAttachment(GetMesh());
+	BackpackMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Backpack"));
+	BackpackMesh->SetupAttachment(GetMesh());
+	VestMesh = CreateDefaultSubobject<USkeletalMeshComponent>(TEXT("Vest"));
+	VestMesh->SetupAttachment(GetMesh());
 }
 
 AClientPlayer::~AClientPlayer()

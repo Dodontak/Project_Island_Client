@@ -23,6 +23,7 @@ class CLIENT_API AClientPlayer : public ACharacter
 {
 	GENERATED_BODY()
 	
+	
 public:
 	/** Constructor */
 	AClientPlayer();
@@ -47,4 +48,23 @@ protected:
 	Protocol::ObjectInfo* ObjectInfo;
 	Protocol::Position* DestInfo;
 	float Speed;
+	
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character | Mesh")
+	USkeletalMeshComponent* HeadMesh;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character | Mesh")
+	USkeletalMeshComponent* HairMesh;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character | Mesh")
+	USkeletalMeshComponent* TorsoMesh;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character | Mesh")
+	USkeletalMeshComponent* LegsMesh;
+	
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character | Mesh")
+	USkeletalMeshComponent* HeadgearMesh;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character | Mesh")
+	USkeletalMeshComponent* FaceAccMesh;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character | Mesh")
+	USkeletalMeshComponent* BackpackMesh;
+	UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category = "Character | Mesh")
+	USkeletalMeshComponent* VestMesh;
 };
